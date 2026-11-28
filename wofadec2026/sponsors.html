@@ -16,199 +16,427 @@
   --ink:#2a211b;
   --muted:#6f6256;
   --line:#f0e6dc;
+  --bg:#faf7f4;
+  --navh:50px;
 }
+
+html{scroll-behavior:smooth}
 
 body{
   font-family:Inter,"Segoe UI",Arial,sans-serif;
-  background:#faf7f4;
+  background:var(--bg);
   color:var(--ink);
-  line-height:1.65;
+  line-height:1.6;
   -webkit-font-smoothing:antialiased;
+  -webkit-text-size-adjust:100%;
 }
 
-.wrap{width:min(100% - 32px,900px);margin:0 auto;padding:26px 0 44px}
+.wrap{width:min(100% - 32px,980px);margin:0 auto;padding:18px 0 48px}
 
-/* ---------- tier label ---------- */
-.tier{display:flex;align-items:center;gap:11px;margin:0 0 14px}
+/* ---------- sticky jump nav ---------- */
+.nav{
+  position:sticky;top:0;z-index:20;
+  background:rgba(250,247,244,.94);
+  backdrop-filter:saturate(1.6) blur(10px);
+  -webkit-backdrop-filter:saturate(1.6) blur(10px);
+  border-bottom:1px solid var(--line);
+}
+.nav-inner{
+  width:min(100% - 20px,980px);margin:0 auto;
+  display:flex;gap:7px;align-items:center;
+  height:var(--navh);
+  overflow-x:auto;overflow-y:hidden;
+  scrollbar-width:none;-ms-overflow-style:none;
+}
+.nav-inner::-webkit-scrollbar{display:none}
+.chip{
+  flex:0 0 auto;
+  padding:6px 13px;
+  border:1px solid var(--brand-line);
+  border-radius:999px;
+  background:#fff;
+  color:var(--brand);
+  font-size:.74rem;font-weight:800;letter-spacing:.5px;text-transform:uppercase;
+  text-decoration:none;white-space:nowrap;
+  transition:background .18s ease,color .18s ease;
+}
+.chip:active{background:var(--brand);color:#fff}
+
+/* ---------- tier heading ---------- */
+.group{margin-top:34px;scroll-margin-top:calc(var(--navh) + 12px)}
+.group:first-of-type{margin-top:22px}
+
+.tier{display:flex;align-items:center;gap:11px;margin:0 0 15px}
 .tier:before{content:"";flex:0 0 5px;height:21px;border-radius:5px;background:linear-gradient(180deg,var(--brand-mid),var(--brand))}
-.tier span{color:var(--brand);font-size:.82rem;font-weight:800;letter-spacing:1.7px;text-transform:uppercase}
+.tier h2{color:var(--brand);font-size:.82rem;font-weight:800;letter-spacing:1.7px;text-transform:uppercase}
+.count{
+  margin-left:auto;flex:0 0 auto;
+  padding:2px 9px;border-radius:999px;
+  background:var(--brand-soft);border:1px solid var(--brand-line);
+  color:var(--brand);font-size:.68rem;font-weight:800;letter-spacing:.6px;
+}
 
-.group{margin-top:34px}
-.group:first-child{margin-top:0}
+/* ---------- grids ---------- */
+.grid{display:grid;gap:14px}
+.g-hero{grid-template-columns:1fr}
+.g-lg{grid-template-columns:repeat(auto-fill,minmax(248px,1fr))}
+.g-md{grid-template-columns:repeat(auto-fill,minmax(186px,1fr))}
+.g-sm{grid-template-columns:repeat(auto-fill,minmax(142px,1fr));gap:11px}
 
 /* ---------- card ---------- */
-.card{
-  position:relative;
-  display:block;
-  overflow:hidden;
-  padding:22px;
-  border:1px solid var(--line);
-  border-radius:22px;
-  background:#fff;
-  box-shadow:0 10px 30px rgba(74,40,12,.07);
-  color:inherit;
-  text-decoration:none;
-  transition:transform .22s ease,box-shadow .22s ease,border-color .22s ease;
-}
+.cell{display:flex;flex-direction:column;height:100%}
 
+.card{
+  position:relative;display:flex;flex-direction:column;
+  overflow:hidden;flex:1 1 auto;
+  padding:16px;
+  border:1px solid var(--line);
+  border-radius:18px;
+  background:#fff;
+  box-shadow:0 8px 24px rgba(74,40,12,.06);
+  color:inherit;text-decoration:none;
+  transition:transform .2s ease,box-shadow .2s ease,border-color .2s ease;
+}
 .card:before{
-  content:"";
-  position:absolute;
-  top:0;left:0;right:0;
-  height:4px;
+  content:"";position:absolute;top:0;left:0;right:0;height:3px;
   background:linear-gradient(90deg,var(--brand-mid),var(--brand));
 }
-
 .card:after{
-  content:"";
-  position:absolute;
-  z-index:0;
-  width:170px;height:170px;
-  top:-96px;right:-62px;
-  border-radius:50%;
-  background:var(--brand);
-  opacity:.05;
-  pointer-events:none;
+  content:"";position:absolute;z-index:0;
+  width:150px;height:150px;top:-90px;right:-56px;
+  border-radius:50%;background:var(--brand);opacity:.05;pointer-events:none;
 }
+.card:hover{transform:translateY(-3px);border-color:var(--brand-line);box-shadow:0 16px 34px rgba(74,40,12,.12)}
+.card:active{transform:translateY(0)}
 
-.card:hover{transform:translateY(-4px);border-color:var(--brand-line);box-shadow:0 18px 38px rgba(74,40,12,.13)}
-
-/* ---------- logo tiles ---------- */
 .logo-tile{
   position:relative;z-index:1;
   display:flex;align-items:center;justify-content:center;
-  width:100%;
-  border:1px solid var(--line);
-  border-radius:15px;
-  background:#fff;
-  overflow:hidden;
+  width:100%;border:1px solid var(--line);border-radius:13px;
+  background:#fff;overflow:hidden;flex:0 0 auto;
 }
 .logo-tile img{display:block;width:100%;height:100%;object-fit:contain}
-
-.text-tile{
-  position:relative;z-index:1;
-  display:flex;flex-direction:column;align-items:center;justify-content:center;
-  width:100%;
-  border-radius:15px;
-  background:linear-gradient(135deg,var(--brand-mid),var(--brand));
-  overflow:hidden;
-}
-.text-tile .mark{color:#fff;font-weight:800;letter-spacing:4px;line-height:1}
-.text-tile .sub{margin-top:5px;color:rgba(255,255,255,.82);font-weight:600;letter-spacing:1.4px}
-
-/* ---------- meta ---------- */
-.meta{position:relative;z-index:1;margin-top:17px}
-.meta h2{font-size:1.18rem;line-height:1.35;font-weight:800;letter-spacing:-.2px}
-.pill{
-  display:inline-block;margin-top:9px;
-  padding:4px 11px;
-  border:1px solid var(--brand-line);
-  border-radius:999px;
+.logo-tile .fallback{
+  display:flex;align-items:center;justify-content:center;
+  width:100%;height:100%;padding:8px;
   background:var(--brand-soft);
-  color:var(--brand);
-  font-size:.72rem;font-weight:800;letter-spacing:.8px;text-transform:uppercase;
+  color:var(--brand);font-weight:800;letter-spacing:1px;text-align:center;
 }
+
+.meta{position:relative;z-index:1;margin-top:13px;display:flex;flex-direction:column;flex:1 1 auto}
+.meta h3{font-weight:800;letter-spacing:-.2px;line-height:1.3}
 .visit{
+  display:inline-flex;align-items:center;gap:5px;
+  margin-top:auto;padding-top:11px;
+  color:var(--brand);font-size:.82rem;font-weight:800;
+}
+.visit svg{width:14px;height:14px;flex:0 0 14px}
+
+/* ---------- size variants ---------- */
+.g-hero .logo-tile{height:150px;padding:16px}
+.g-hero .meta h3{font-size:1.44rem}
+
+.g-lg .logo-tile{height:116px;padding:14px}
+.g-lg .meta h3{font-size:1.04rem}
+
+.g-md .card{padding:13px;border-radius:16px}
+.g-md .logo-tile{height:88px;padding:11px}
+.g-md .meta{margin-top:11px}
+.g-md .meta h3{font-size:.87rem;line-height:1.35}
+
+.g-sm .card{padding:11px;border-radius:14px}
+.g-sm .card:after{display:none}
+.g-sm .logo-tile{height:68px;padding:8px;border-radius:11px}
+.g-sm .meta{margin-top:9px}
+.g-sm .meta h3{font-size:.76rem;line-height:1.35;font-weight:700}
+
+/* ---------- video buttons ---------- */
+.vids{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.vid{
   display:inline-flex;align-items:center;gap:6px;
-  margin-top:15px;
-  color:var(--brand);
-  font-size:.86rem;font-weight:800;
+  padding:7px 13px;border-radius:999px;
+  background:linear-gradient(135deg,var(--brand-mid),var(--brand));
+  color:#fff;font-size:.76rem;font-weight:800;text-decoration:none;
+  box-shadow:0 5px 14px rgba(108,48,7,.24);
 }
-.visit svg{width:15px;height:15px;flex:0 0 15px}
+.vid svg{width:12px;height:12px}
 
-/* ---------- title sponsor (largest) ---------- */
-.card-title .logo-tile{height:132px;padding:16px}
-.card-title .meta h2{font-size:1.5rem}
+/* ---------- CA firm tiles ---------- */
+.firm-tile{
+  position:relative;display:flex;align-items:center;justify-content:center;
+  min-height:86px;padding:16px 14px;
+  border-radius:16px;overflow:hidden;
+  background:linear-gradient(135deg,var(--brand-mid),var(--brand));
+  color:#fff;text-decoration:none;text-align:center;
+  box-shadow:0 8px 22px rgba(74,40,12,.14);
+  transition:transform .2s ease,box-shadow .2s ease;
+}
+.firm-tile:hover{transform:translateY(-3px);box-shadow:0 16px 30px rgba(74,40,12,.2)}
+.firm-tile span{font-size:.92rem;font-weight:800;letter-spacing:.3px;line-height:1.35}
+.firm-tile .ext{position:absolute;top:10px;right:10px;width:13px;height:13px;opacity:.75}
 
-/* ---------- lead + titanium row ---------- */
-.row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
-.row .logo-tile,.row .text-tile{height:104px;padding:14px}
-.row .text-tile{padding:0}
-.row .text-tile .mark{font-size:1.4rem}
-.row .text-tile .sub{font-size:.68rem}
-
-@media(max-width:700px){
-  .row{grid-template-columns:1fr;gap:18px}
-  .row .logo-tile,.row .text-tile{height:112px}
+/* ---------- section divider ---------- */
+.divider{
+  display:flex;align-items:center;gap:14px;
+  margin:46px 0 4px;
+}
+.divider:before,.divider:after{content:"";flex:1 1 auto;height:1px;background:var(--line)}
+.divider span{
+  flex:0 0 auto;
+  padding:7px 16px;border-radius:999px;
+  background:var(--brand);color:#fff;
+  font-size:.74rem;font-weight:800;letter-spacing:1.4px;text-transform:uppercase;
 }
 
-@media(max-width:480px){
-  .wrap{width:calc(100% - 24px);padding:20px 0 34px}
-  .card{padding:18px;border-radius:19px}
-  .card-title .logo-tile{height:112px;padding:13px}
-  .card-title .meta h2{font-size:1.28rem}
-  .meta h2{font-size:1.08rem}
+noscript{display:block;padding:24px;text-align:center;color:var(--muted)}
+
+@media(max-width:560px){
+  .wrap{width:calc(100% - 24px);padding:14px 0 36px}
+  .g-lg{grid-template-columns:1fr}
+  .g-md{grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}
+  .g-sm{grid-template-columns:repeat(auto-fill,minmax(118px,1fr));gap:10px}
+  .g-hero .logo-tile{height:122px;padding:13px}
+  .g-hero .meta h3{font-size:1.2rem}
+  .g-lg .logo-tile{height:108px}
+  .g-md .logo-tile{height:76px}
+  .g-sm .logo-tile{height:58px}
+  .g-sm .meta h3{font-size:.71rem}
   .group{margin-top:28px}
-  .row .logo-tile,.row .text-tile{height:100px}
-  .row .text-tile .mark{font-size:1.25rem;letter-spacing:3.5px}
+  .divider{margin:38px 0 0}
 }
 
 @media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
   *,*:before,*:after{transition:none!important}
-  .card:hover{transform:none}
+  .card:hover,.firm-tile:hover{transform:none}
 }
 </style>
 </head>
 <body>
 
-<main class="wrap">
+<nav class="nav"><div class="nav-inner" id="nav"></div></nav>
 
-  <section class="group">
-    <div class="tier"><span>Title Sponsor</span></div>
-    <a class="card card-title" href="https://bnw.ae/en" target="_blank" rel="noopener noreferrer">
-      <div class="logo-tile">
-        <img src="https://wofa.icai.org/images/sponsors/bnw-logo.jpg" alt="BNW Developments logo">
-      </div>
-      <div class="meta">
-        <h2>BNW Real Estate Development LLC</h2>
-        <span class="pill">Corporate Sponsor</span>
-        <div class="visit">Visit website
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg>
-        </div>
-      </div>
-    </a>
-  </section>
+<main class="wrap" id="app"></main>
 
-  <section class="group">
-    <div class="row">
+<noscript>Please enable JavaScript to view the sponsor list.</noscript>
 
-      <div>
-        <div class="tier"><span>Lead Sponsor</span></div>
-        <a class="card" href="https://www.adani.com/" target="_blank" rel="noopener noreferrer">
-          <div class="logo-tile">
-            <img src="https://wofa.icai.org/images/sponsors/adani-logo.jpg" alt="Adani Enterprises logo">
-          </div>
-          <div class="meta">
-            <h2>Adani Enterprises Limited</h2>
-            <span class="pill">Corporate Sponsor</span>
-            <div class="visit">Visit website
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg>
-            </div>
-          </div>
-        </a>
-      </div>
+<script>
+/* ============================================================
+   WOFA 2026 — sponsor data
+   Source: https://wofa.icai.org/sponsor
+   To update: edit the arrays below only. Nothing else needs changing.
+     n = display name   i = logo filename   u = website
+   ============================================================ */
 
-      <div>
-        <div class="tier"><span>Titanium Sponsor</span></div>
-        <a class="card" href="https://sarc.global/" target="_blank" rel="noopener noreferrer">
-          <div class="text-tile">
-            <div class="mark">SARC</div>
-            <div class="sub">&amp; ASSOCIATES</div>
-          </div>
-          <div class="meta">
-            <h2>SARC &amp; Associates</h2>
-            <span class="pill">CA Firm</span>
-            <div class="visit">Visit website
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg>
-            </div>
-          </div>
-        </a>
-      </div>
+var BASE = "https://wofa.icai.org/images/sponsors/";
 
-    </div>
-  </section>
+var CORPORATE = [
+ { tier:"Title Sponsor", size:"g-hero", items:[
+   {n:"BNW Real Estate Development LLC", i:"bnw-logo.jpg", u:"https://bnw.ae/en"}
+ ]},
 
-</main>
+ { tier:"Lead Sponsor", size:"g-lg", items:[
+   {n:"Adani Enterprises Limited", i:"adani-logo.jpg", u:"https://www.adani.com/"},
+   {n:"Reliance Industries Limited", i:"reliance-logo.jpg", u:"https://www.ril.com/",
+    v:[["Watch Video 1","XzL0fqnaois"],["Watch Video 2","KVM1aRxq_lM"]]}
+ ]},
+
+ { tier:"Platinum Sponsor", size:"g-lg", items:[
+   {n:"State Bank of India", i:"sbi-logo.jpg", u:"https://onlinesbi.sbi.bank.in/"},
+   {n:"AU Small Finance Bank Limited", i:"au-logo.jpg", u:"https://www.au.bank.in/"}
+ ]},
+
+ { tier:"Gold Sponsor", size:"g-lg", items:[
+   {n:"Aditya Birla Health Insurance Co Ltd", i:"adityabirla.jpg", u:"https://www.adityabirlahealthinsurance.com/"},
+   {n:"Hindustan Shipyard Limited (HSL)", i:"hsl-logo.jpg", u:"https://hslvizag.in/en/"}
+ ]},
+
+ { tier:"Technology Partner", size:"g-lg", items:[
+   {n:"Tally Solutions Pvt Ltd", i:"tally-logo.jpg", u:"https://tallysolutions.com/"}
+ ]},
+
+ { tier:"Silver Sponsor", size:"g-md", items:[
+   {n:"Stockify Fintech Pvt Ltd", i:"stockify.png", u:"https://stockify.net.in/"},
+   {n:"NMDC Limited", i:"nmdc-logo.jpg", u:"https://www.nmdc.co.in/"},
+   {n:"GAIL (India) Limited", i:"gail-logo.jpg", u:"https://www.gailonline.com/"},
+   {n:"CPA Australia", i:"cpa-logo.jpg", u:"https://www.cpaaustralia.com.au/"},
+   {n:"KDK Softwares India Private Limited", i:"kdk%20logo.jpg", u:"https://www.kdksoftware.com/"},
+   {n:"ICAEW", i:"icaew-logo.jpg", u:"https://www.icaew.com/"},
+   {n:"Power Grid Corporation of India Limited", i:"power-grid-logo.png", u:"https://www.powergrid.in/en"},
+   {n:"NBCC (India) Limited", i:"nbcc-logo.jpg", u:"https://nbccindia.in/index"},
+   {n:"ITR Online", i:"ssc-logo.jpg", u:"https://itronline.com/waitlist"},
+   {n:"Central Bank of India", i:"central-bank-logo.jpg", u:"https://www.centralbank.bank.in/en"},
+   {n:"Indian Oil Corporation Ltd", i:"india-oil-logo.jpg", u:"https://iocl.com/"}
+ ]},
+
+ { tier:"Bronze Sponsor", size:"g-md", items:[
+   {n:"Coal India Limited", i:"coal-india-logo.jpg", u:"https://www.coalindia.in/"},
+   {n:"DEXIT Global", i:"dexl-logo.jpg", u:"https://www.dexitglobal.com/"},
+   {n:"The New India Assurance Co. Ltd.", i:"nai-logo.jpg", u:"https://www.newindia.co.in/"},
+   {n:"Bharat Petroleum Corporation Limited", i:"bpcl-logo.jpg", u:"https://www.bharatpetroleum.in/index"},
+   {n:"Vyapar Taxone (Formerly Suvit)", i:"taxone-logo.jpg", u:"https://taxone.vyapar.com/"},
+   {n:"RAK International Corporate Centre", i:"rakicc-logo.jpg", u:"https://www.rakicc.com/"},
+   {n:"Bharath Cloud", i:"bharathcloud-logo.jpg", u:"https://bharathcloud.com/"},
+   {n:"TCSiON", i:"tcs_icon.jpg", u:"https://www.tcsion.com/"},
+   {n:"National Stock Exchange of India Limited (NSE)", i:"nse-logo.jpg", u:"https://www.nseindia.com/"},
+   {n:"Bharat Heavy Electricals Limited", i:"bhel-logo.jpg", u:"https://www.bhel.com/"}
+ ]},
+
+ { tier:"Pearl Sponsor", size:"g-sm", items:[
+   {n:"Astron Technologies", i:"astrontechnologies-logo.jpg", u:"https://astrontechnologies.in/"},
+   {n:"Steel Authority of India Limited (SAIL)", i:"sail-logo.png", u:"https://www.sail.co.in/en"},
+   {n:"RITES Limited", i:"RITES-logo.jpg", u:"https://rites.com/"},
+   {n:"National Aluminium Company Limited (NALCO)", i:"nalco.jpg", u:"https://nalcoindia.com/"},
+   {n:"D-Link (India) Limited", i:"dlink-logo.jpg", u:"https://www.dlink.com/in/en/"},
+   {n:"Taxmann AI", i:"taxmann.jpg", u:"https://www.taxmann.ai/"},
+   {n:"Hindustan Unilever Limited", i:"Hindustan_Unilever_Logo.jpg", u:"https://www.hul.co.in/"},
+   {n:"Globalisor Pvt. Ltd", i:"wordwide-logo.jpg", u:"https://www.wwincorp.com/"},
+   {n:"NLC India Limited", i:"nlc-india-logo.jpg", u:"https://www.nlcindia.in/website/en/"},
+   {n:"Masters India IT Solutions Pvt. Ltd.", i:"master-india-logo.jpg", u:"https://www.mastersindia.co/"},
+   {n:"NHPC Limited", i:"NHPC-logo.jpg", u:"https://nhpcindia.com/"},
+   {n:"Bharat Dynamics Limited", i:"bharat_dynamics.jpg", u:"https://bdl-india.in/"},
+   {n:"Indian Railway Finance Corporation Limited (IRFC)", i:"india-railway-logo.jpg", u:"https://irfc.co.in/"},
+   {n:"Lexlegis Solutions Private Limited", i:"lexlegis-logo.jpg", u:"https://lexlegis.ai/"},
+   {n:"NAV Fund Services (India) Pvt. Ltd", i:"navfundservices-logo.jpg", u:"https://www.navfundservices.com/"},
+   {n:"Indian Renewable Energy Development Agency Ltd. (IREDA)", i:"indian-renewable-logo.jpg", u:"https://www.ireda.in/IredaWebPortal/"},
+   {n:"Cochin Shipyard Ltd", i:"cochin-logo.jpg", u:"https://cochinshipyard.in/"},
+   {n:"Canara Bank", i:"canara-logo.jpg", u:"https://www.canarabank.bank.in/"},
+   {n:"Power Finance Corporation", i:"pfc-logo.jpg", u:"https://pfcindia.co.in/en"},
+   {n:"Capital Market Publishers India Pvt. Ltd", i:"capitalline-logo.jpg", u:"https://www.capitalmarket.com/"}
+ ]},
+
+ { tier:"Exhibitor", size:"g-sm", items:[
+   {n:"MyTask", i:"mytask-logo.jpg", u:"https://www.mytask.co/"},
+   {n:"CashBook", i:"cashbook_logo.jpg", u:"https://cashbook.in/?utm_source=vizag-icai&utm_medium=referral&utm_campaign=wofa-2026"},
+   {n:"RVSBELL Analytics Private Limited", i:"ecl-square-logo.jpg", u:"https://eclsquare.com/"},
+   {n:"Resurgent India Limited", i:"resurgentindia-logo.jpg", u:"https://resurgentindia.com/"},
+   {n:"Realcare Certification Private Limited", i:"realcare-logo.jpg", u:"https://realcarecert.com/"},
+   {n:"EQV Valuers Limited", i:"eqv-logo.jpg", u:"https://eqv.co.in/"},
+   {n:"CFO Bridge Services Private Limited", i:"cfo-logo.jpg", u:"https://cfobridge.com/"},
+   {n:"Synfinx Capital Pvt Ltd", i:"synfinx.jpg", u:"https://www.synfinx.com/"},
+   {n:"Expert Global Consultants Private Limited", i:"expert-global.jpg", u:"https://www.expertglobal.in/"},
+   {n:"C2C Training Academy", i:"C2C-training-academy-logo.jpg", u:"https://college2corporate.in/"},
+   {n:"GrowMo360 Advisors Private Limited", i:"growm-logo.jpg", u:"https://growmo360.com/"},
+   {n:"Finspectors Technologies Private Limited", i:"finspectors-logo.jpg", u:"https://www.finspectors.ai/"},
+   {n:"Ras Al Khaimah Economic Zone", i:"rakez-logo.jpg", u:"https://rakez.com/en/"},
+   {n:"DSP Finance Private Limited", i:"dsp-logo.jpg", u:"https://www.dspfin.com/"},
+   {n:"Unlock Future Fintech Private Limited", i:"unlock-future-logo.jpg", u:"https://www.unlockfuture.ai/"},
+   {n:"Connex Teletech Private Limited", i:"weaudit-logo.jpg", u:"https://www.weaudit.in/"},
+   {n:"Walkover Technologies Private Limited", i:"gicdh-logo.jpg", u:"https://walkover.in/"},
+   {n:"Chugh Consulting (India) LLP", i:"chugh.jpg", u:"https://www.chugh.com/"},
+   {n:"CloudZen Software Labs Pvt. Ltd.", i:"papilio.jpg", u:"https://www.papilio.co.in/"},
+   {n:"Microvista Technologies Private Limited", i:"microvista.jpg", u:"https://www.microvistatech.com/"},
+   {n:"Angel Services Pte. Ltd.", i:"angel-logo.jpg", u:"https://www.theangelservices.com/"},
+   {n:"Bequest Wealth Private Limited", i:"bequest-logo.jpg", u:"https://www.bequestcap.com/"},
+   {n:"FinPera Ventures LLP", i:"finpera-logo.jpg", u:"https://www.finpera.ai/"},
+   {n:"Bloomsbury Publishing India Pvt Ltd", i:"bloomsbury-logo.jpg", u:"https://www.bloomsbury.com/in/"},
+   {n:"Blue Inkk", i:"blueinkk-logo.jpg", u:"https://blueinkk.com/"},
+   {n:"Humonex Intelligence Private Ltd.", i:"humonex-logo.jpg", u:"https://humonex.ai/"},
+   {n:"Vider Business Solutions Private Limited", i:"vider-logo.jpg", u:"https://vider.in/"}
+ ]}
+];
+
+/* CA firm participants have no logos on the source site — rendered as text tiles. */
+var FIRMS = [
+ { tier:"Titanium Sponsor", items:[ {n:"SARC & Associates", u:"https://sarc.global/"} ]},
+ { tier:"Silver Sponsor",   items:[ {n:"APRA & Associates LLP"} ]},
+ { tier:"Bronze Sponsor",   items:[ {n:"Bhuta Shah & Co LLP"}, {n:"CNK & Associates LLP"} ]},
+ { tier:"Pearl Firm Sponsor", items:[
+   {n:"Shah Teelani & Dhru LLP"}, {n:"Madrecha & Co"}, {n:"APT and Co LLP"},
+   {n:"SBPR & Co"}, {n:"Rakhecha & Co"}
+ ]}
+];
+
+/* ============================================================ */
+
+var ARROW = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg>';
+var PLAY  = '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>';
+
+function esc(s){
+  return String(s).replace(/[&<>"']/g, function(c){
+    return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];
+  });
+}
+function slug(s){ return String(s).toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,''); }
+function initials(s){
+  var w = String(s).replace(/[^A-Za-z0-9 ]/g,' ').trim().split(/\s+/);
+  return (w[0]||'').slice(0,1).toUpperCase() + (w[1] ? w[1].slice(0,1).toUpperCase() : '');
+}
+
+function cardHTML(it, showVisit){
+  var name = esc(it.n);
+  var h  = '<a class="card" href="' + esc(it.u || '#') + '"' +
+           (it.u ? ' target="_blank" rel="noopener noreferrer"' : '') + '>';
+  h += '<div class="logo-tile"><img src="' + BASE + it.i + '" alt="' + name + ' logo"' +
+       ' loading="lazy" decoding="async" data-initials="' + esc(initials(it.n)) + '"></div>';
+  h += '<div class="meta"><h3>' + name + '</h3>';
+  if (showVisit && it.u) h += '<div class="visit">Visit website' + ARROW + '</div>';
+  h += '</div></a>';
+
+  if (it.v && it.v.length){
+    h += '<div class="vids">';
+    for (var k = 0; k < it.v.length; k++){
+      h += '<a class="vid" target="_blank" rel="noopener noreferrer" href="https://www.youtube.com/watch?v=' +
+           encodeURIComponent(it.v[k][1]) + '">' + PLAY + esc(it.v[k][0]) + '</a>';
+    }
+    h += '</div>';
+  }
+  return '<div class="cell">' + h + '</div>';
+}
+
+function sectionHTML(sec){
+  var big = (sec.size === 'g-hero' || sec.size === 'g-lg');
+  var h = '<section class="group" id="' + slug(sec.tier) + '">' +
+          '<div class="tier"><h2>' + esc(sec.tier) + '</h2>' +
+          '<span class="count">' + sec.items.length + '</span></div>' +
+          '<div class="grid ' + sec.size + '">';
+  for (var i = 0; i < sec.items.length; i++) h += cardHTML(sec.items[i], big);
+  return h + '</div></section>';
+}
+
+function firmSectionHTML(sec){
+  var h = '<section class="group" id="firm-' + slug(sec.tier) + '">' +
+          '<div class="tier"><h2>' + esc(sec.tier) + '</h2>' +
+          '<span class="count">' + sec.items.length + '</span></div>' +
+          '<div class="grid g-md">';
+  for (var i = 0; i < sec.items.length; i++){
+    var f = sec.items[i], tag = f.u ? 'a' : 'div';
+    h += '<' + tag + ' class="firm-tile"' +
+         (f.u ? ' href="' + esc(f.u) + '" target="_blank" rel="noopener noreferrer"' : '') + '>' +
+         '<span>' + esc(f.n) + '</span>' +
+         (f.u ? '<span class="ext">' + ARROW + '</span>' : '') +
+         '</' + tag + '>';
+  }
+  return h + '</div></section>';
+}
+
+(function render(){
+  var body = '', nav = '', i;
+
+  for (i = 0; i < CORPORATE.length; i++){
+    body += sectionHTML(CORPORATE[i]);
+    nav  += '<a class="chip" href="#' + slug(CORPORATE[i].tier) + '">' +
+            esc(CORPORATE[i].tier.replace(/ Sponsor$/i,'')) + '</a>';
+  }
+
+  body += '<div class="divider"><span>CA Firm Participants</span></div>';
+  nav  += '<a class="chip" href="#firm-' + slug(FIRMS[0].tier) + '">CA Firms</a>';
+
+  for (i = 0; i < FIRMS.length; i++) body += firmSectionHTML(FIRMS[i]);
+
+  document.getElementById('app').innerHTML = body;
+  document.getElementById('nav').innerHTML = nav;
+
+  /* Replace any logo that fails to load with a branded monogram tile. */
+  var imgs = document.querySelectorAll('.logo-tile img');
+  for (i = 0; i < imgs.length; i++){
+    imgs[i].addEventListener('error', function(){
+      var t = this.parentNode;
+      t.innerHTML = '<div class="fallback">' + esc(this.getAttribute('data-initials') || '?') + '</div>';
+    });
+  }
+})();
+</script>
 
 </body>
 </html>
